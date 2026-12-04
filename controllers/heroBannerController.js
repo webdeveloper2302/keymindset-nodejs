@@ -9,7 +9,11 @@ exports.saveHeroBanner = async (req, res) => {
     const {
       page,
       background_color,
-    
+      layout,
+      client_reviews,
+      heading_alignment,
+      subheading_alignment,
+      service_page,
       headline,
       sub_headline,
       cta_enabled,
@@ -77,6 +81,12 @@ exports.saveHeroBanner = async (req, res) => {
     const updateData = {};
 
     const fields = {
+        page,
+        layout,
+         client_reviews,
+      heading_alignment,
+      subheading_alignment,
+      service_page,
       background_color,
       headline,
       sub_headline,
