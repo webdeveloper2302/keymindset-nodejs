@@ -81,7 +81,7 @@ exports.saveHeroBanner = async (req, res) => {
     const updateData = {};
 
     const fields = {
-        page,
+        
         layout,
          client_reviews,
       heading_alignment,
