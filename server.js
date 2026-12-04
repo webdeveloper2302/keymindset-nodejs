@@ -15,6 +15,16 @@ const addOnRoutes = require("./routes/addOnRoutes");
 const couponRoutes = require("./routes/couponRoutes");
 const app = express();
 
+const heroBannerRoutes = require("./routes/heroBannerRoutes");
+
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
+
+app.use("/api/website", heroBannerRoutes);
+
+
 // 1. CORS configuration - MUST BE BEFORE ALL ROUTES
 const corsOptions = {
     origin: [
