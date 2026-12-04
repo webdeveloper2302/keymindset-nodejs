@@ -66,7 +66,7 @@ const heroBannerSchema = new mongoose.Schema(
     button_action: {
       type: String,
       enum: ["none", "service_page", "internal_page", "external_url"],
-      default: "book_now"
+      default: "service_page"
     },
 
     button_page: {
