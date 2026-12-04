@@ -7,7 +7,7 @@ exports.saveHeroBanner = async (req, res) => {
     const practitioner_id = req.user.id;
 
     const {
-      page = "home",
+      page,
       background_color,
       layout,
       client_reviews,
