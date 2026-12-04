@@ -31,14 +31,16 @@ exports.saveHeroBanner = async (req, res) => {
       status
     } = req.body;
 
-    const normalizedPage = String(page).trim().toLowerCase();
+   
 
-    if (!normalizedPage) {
-      return res.status(400).json({
-        success: false,
-        message: "Page is required"
-      });
-    }
+    if (!page || !String(page).trim()) {
+  return res.status(400).json({
+    success: false,
+    message: "Page is required"
+  });
+}
+
+const normalizedPage = String(page).trim().toLowerCase();
 
     // Validate CTA action
     const allowedActions = [
