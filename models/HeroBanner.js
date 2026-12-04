@@ -12,10 +12,8 @@ const heroBannerSchema = new mongoose.Schema(
     // Example: home, about, services
     page: {
       type: String,
-      required: true,
-      lowercase: true,
-      trim: true,
-      default: "home"
+      required: true
+    
     },
 
     layout: {
