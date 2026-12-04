@@ -21,7 +21,7 @@ const heroBannerSchema = new mongoose.Schema(
     layout: {
       type: String,
       enum: ["l1", "l2", "l3", "l4", "l5", "l6" ],
-      default: "light"
+      default: "l1"
     },
 
     background_color: {
