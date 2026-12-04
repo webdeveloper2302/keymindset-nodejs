@@ -118,25 +118,25 @@ exports.saveHeroBanner = async (req, res) => {
         `/uploads/website/hero/${req.file.filename}`;
     }
 
-    const banner = await HeroBanner.findOneAndUpdate(
-      {
-        practitioner_id,
-        page: normalizedPage
-      },
-      {
-        $set: updateData,
-        $setOnInsert: {
-          practitioner_id,
-          page: normalizedPage
-        }
-      },
-      {
-        new: true,
-        upsert: true,
-        runValidators: true,
-        setDefaultsOnInsert: true
-      }
-    );
+   const banner = await HeroBanner.findOneAndUpdate(
+  {
+    practitioner_id,
+    page: normalizedPage
+  },
+  {
+    $set: updateData,
+    $setOnInsert: {
+      practitioner_id,
+      page: normalizedPage
+    }
+  },
+  {
+    new: true,
+    upsert: true,
+    runValidators: true,
+    setDefaultsOnInsert: true
+  }
+);
 
     return res.status(200).json({
       success: true,
