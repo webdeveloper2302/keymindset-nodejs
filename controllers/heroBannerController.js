@@ -43,7 +43,7 @@ exports.saveHeroBanner = async (req, res) => {
     // Validate CTA action
     const allowedActions = [
       "none",
-      "book_now",
+      "service",
       "internal_page",
       "external_url"
     ];
