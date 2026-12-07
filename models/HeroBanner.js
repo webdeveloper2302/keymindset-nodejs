@@ -121,27 +121,27 @@ const heroBannerSchema = new mongoose.Schema(
     // Typography - Desktop
     desktop_heading_size: {
       type: Number,
-      enum: [40, 48, 56],
-      default: 48
+     
+      default: null
     },
 
     desktop_subheading_size: {
       type: Number,
-      enum: [20, 24, 28],
-      default: 24
+     
+      default: null
     },
 
     // Typography - Mobile
     mobile_heading_size: {
       type: Number,
-      enum: [22, 26, 30],
-      default: 26
+    
+      default: null
     },
 
     mobile_subheading_size: {
       type: Number,
-      enum: [14, 16, 18],
-      default: 16
+      
+      default: null
     },
 
     headline_color: {
