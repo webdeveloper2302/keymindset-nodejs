@@ -46,6 +46,7 @@ const normalizedPage = String(page).trim().toLowerCase();
     const allowedActions = [
       "none",
       "service",
+      "Services",
       "internal_page",
       "external_url"
     ];
