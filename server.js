@@ -13,14 +13,10 @@ const serviceRoutes = require("./routes/serviceRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const addOnRoutes = require("./routes/addOnRoutes");
 const couponRoutes = require("./routes/couponRoutes");
-const app = express();
 
 const heroBannerRoutes = require("./routes/heroBannerRoutes");
+const app = express();
 
-app.use(
-  "/uploads",
-  express.static(path.join(__dirname, "uploads"))
-);
 
 
 
@@ -64,6 +60,13 @@ app.use("/api/website", heroBannerRoutes);
 app.use("/api", couponRoutes);
 
 app.use("/api", addOnRoutes);
+
+
+app.use(
+  "/uploads",
+  express.static(path.join(__dirname, "uploads"))
+);
+
 
 // 5. Default route
 app.get("/", (req, res) => {
