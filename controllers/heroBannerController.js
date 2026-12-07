@@ -48,7 +48,8 @@ const normalizedPage = String(page).trim().toLowerCase();
       "service",
       "Services",
       "internal_page",
-      "external_url"
+      "external_url",
+      "page"
     ];
 
     if (
