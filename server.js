@@ -22,7 +22,7 @@ app.use(
   express.static(path.join(__dirname, "uploads"))
 );
 
-app.use("/api/website", heroBannerRoutes);
+
 
 
 // 1. CORS configuration - MUST BE BEFORE ALL ROUTES
@@ -59,7 +59,7 @@ app.use("/api", clientRoutes);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-
+app.use("/api/website", heroBannerRoutes);
 
 app.use("/api", couponRoutes);
 
