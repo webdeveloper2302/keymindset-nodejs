@@ -85,4 +85,9 @@ router.get(
   getPublicHeroBanner
 );
 
+router.get(
+  "/public/:practitioner_url/hero-banner",
+  getPublicHeroBanner
+);
+
 module.exports = router;
