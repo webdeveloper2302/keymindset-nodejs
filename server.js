@@ -15,6 +15,7 @@ const addOnRoutes = require("./routes/addOnRoutes");
 const couponRoutes = require("./routes/couponRoutes");
 
 const heroBannerRoutes = require("./routes/heroBannerRoutes");
+const websiteServiceRoutes = require("./routes/websiteServiceRoutes");
 const app = express();
 
 
@@ -56,6 +57,7 @@ app.use("/api", clientRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/website", heroBannerRoutes);
+app.use("/api/website", websiteServiceRoutes);
 
 app.use("/api", couponRoutes);
 
