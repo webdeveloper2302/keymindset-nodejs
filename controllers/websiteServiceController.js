@@ -4,10 +4,7 @@ const Service = require("../models/Service");
 exports.saveServiceSection = async (req, res) => {
     try {
         const practitioner_id = req.user.id;
-        const showButton =
-    show_button === undefined
-        ? true
-        : String(show_button).toLowerCase() === "true";
+      
 
         const {
             page,
@@ -18,6 +15,12 @@ exports.saveServiceSection = async (req, res) => {
     show_button,
             background_color
         } = req.body;
+
+
+          const showButton =
+    show_button === undefined
+        ? true
+        : String(show_button).toLowerCase() === "true";
 
         // Validate page
         if (page !== "services") {
