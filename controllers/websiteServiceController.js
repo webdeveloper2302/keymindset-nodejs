@@ -17,10 +17,7 @@ exports.saveServiceSection = async (req, res) => {
         } = req.body;
 
 
-          const showButton =
-    show_button === undefined
-        ? true
-        : String(show_button).toLowerCase() === "true";
+         
 
         // Validate page
         if (page !== "services") {
@@ -78,7 +75,7 @@ exports.saveServiceSection = async (req, res) => {
             {
                 $set: {
                       layout,
-                    show_button: showButton,
+                    show_button,
                     section_title,
                     section_description,
                     service_ids: selectedServiceIds,
