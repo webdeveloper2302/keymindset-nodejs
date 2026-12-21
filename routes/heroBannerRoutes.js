@@ -79,11 +79,11 @@ router.put(
   saveHeroBanner
 );
 
-// Public website endpoint
-router.get(
-  "/public/:practitioner_id/hero-banner",
-  getPublicHeroBanner
-);
+// // Public website endpoint
+// router.get(
+//   "/public/:practitioner_id/hero-banner",
+//   getPublicHeroBanner
+// );
 
 router.get(
   "/public/:practitioner_url/hero-banner",
