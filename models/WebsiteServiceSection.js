@@ -13,6 +13,19 @@ const websiteServiceSectionSchema = new mongoose.Schema({
         enum: ["services"]
     },
 
+       // Section layout
+    layout: {
+        type: String,
+        default: "l1",
+        required: true
+    },
+
+    // Show / hide Book Now button
+    show_button: {
+        type: Boolean,
+        default: true
+    },
+
     section_title: {
         type: String,
         default: "Services"

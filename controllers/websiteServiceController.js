@@ -4,12 +4,18 @@ const Service = require("../models/Service");
 exports.saveServiceSection = async (req, res) => {
     try {
         const practitioner_id = req.user.id;
+        const showButton =
+    show_button === undefined
+        ? true
+        : String(show_button).toLowerCase() === "true";
 
         const {
             page,
             section_title,
             section_description,
             service_ids,
+             layout,
+    show_button,
             background_color
         } = req.body;
 
@@ -68,6 +74,8 @@ exports.saveServiceSection = async (req, res) => {
             },
             {
                 $set: {
+                      layout,
+                    show_button: showButton,
                     section_title,
                     section_description,
                     service_ids: selectedServiceIds,
