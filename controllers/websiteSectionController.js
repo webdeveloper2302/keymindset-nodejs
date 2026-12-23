@@ -196,10 +196,37 @@ if (!section_key) {
             }
         );
 
+
+        // Convert section into plain object
+const sectionData = section.toObject();
+
+// Get selected service IDs
+if (section_type === "services") {
+
+    const serviceIds = section.settings.service_ids || [];
+
+    // Fetch complete service details
+    const services = await Service.find({
+        _id: { $in: serviceIds },
+        practitioner_id
+    }).lean();
+
+    // Maintain selected service order
+    const serviceMap = new Map(
+        services.map(service => [
+            service._id.toString(),
+            service
+        ])
+    );
+
+    sectionData.settings.services = serviceIds
+        .map(id => serviceMap.get(id.toString()))
+        .filter(Boolean);
+}
         return res.status(200).json({
             success: true,
             message: "Website section saved successfully",
-            data: section
+            data: sectionData
         });
 
     } catch (error) {
