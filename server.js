@@ -13,6 +13,8 @@ const serviceRoutes = require("./routes/serviceRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const addOnRoutes = require("./routes/addOnRoutes");
 const couponRoutes = require("./routes/couponRoutes");
+const websiteSectionRoutes = require("./routes/websiteSectionRoutes");
+
 
 const heroBannerRoutes = require("./routes/heroBannerRoutes");
 const websiteServiceRoutes = require("./routes/websiteServiceRoutes");
@@ -56,10 +58,8 @@ app.use("/api", clientRoutes);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
-app.use("/api/website", heroBannerRoutes);
-app.use("/api/website", websiteServiceRoutes);
-const websiteSectionRoutes = require("./routes/websiteSectionRoutes");
-
+// app.use("/api/website", heroBannerRoutes);
+// app.use("/api/website", websiteServiceRoutes);
 
 
 
