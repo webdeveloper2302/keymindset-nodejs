@@ -58,10 +58,9 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/website", heroBannerRoutes);
 app.use("/api/website", websiteServiceRoutes);
+const websiteSectionRoutes = require("./routes/websiteSectionRoutes");
 
-app.use("/api", couponRoutes);
 
-app.use("/api", addOnRoutes);
 
 
 app.use(
@@ -69,7 +68,11 @@ app.use(
   express.static(path.join(__dirname, "uploads"))
 );
 
+app.use("/api/website", websiteSectionRoutes);
 
+app.use("/api", couponRoutes);
+
+app.use("/api", addOnRoutes);
 // 5. Default route
 app.get("/", (req, res) => {
     res.json({
