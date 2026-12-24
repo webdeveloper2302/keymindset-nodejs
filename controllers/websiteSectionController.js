@@ -361,30 +361,30 @@ exports.deleteWebsiteSection = async (req, res) => {
 // ======================================
 // 5. UPDATE SECTION ORDER
 // ======================================
-
 exports.updateSectionOrder = async (req, res) => {
-
     try {
-
         const practitioner_id = req.user.id;
         const { sections } = req.body;
 
-        if (!Array.isArray(sections)) {
+        if (!Array.isArray(sections) || sections.length === 0) {
             return res.status(400).json({
                 success: false,
-                message: "Sections must be an array"
+                message: "Sections array is required"
             });
         }
 
         for (const item of sections) {
-
             if (
-                !item.section_type ||
-                !Number.isInteger(Number(item.sort_order))
+                !item.section_key ||
+                item.sort_order === undefined ||
+                item.sort_order === null ||
+                !Number.isInteger(Number(item.sort_order)) ||
+                Number(item.sort_order) < 0
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Invalid section order data"
+                    message: "Invalid section order data",
+                    invalid_item: item
                 });
             }
         }
@@ -394,7 +394,7 @@ exports.updateSectionOrder = async (req, res) => {
                 filter: {
                     practitioner_id,
                     page: "home",
-                    section_type: item.section_type
+                    section_key: item.section_key
                 },
                 update: {
                     $set: {
@@ -404,16 +404,16 @@ exports.updateSectionOrder = async (req, res) => {
             }
         }));
 
-        if (operations.length > 0) {
-            await WebsiteSection.bulkWrite(operations);
-        }
+        const result = await WebsiteSection.bulkWrite(operations);
 
         return res.status(200).json({
             success: true,
-            message: "Section order updated successfully"
+            message: "Section order updated successfully",
+            modified_count: result.modifiedCount
         });
 
     } catch (error) {
+        console.error("Update Section Order Error:", error);
 
         return res.status(500).json({
             success: false,
