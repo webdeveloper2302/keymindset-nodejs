@@ -31,6 +31,7 @@ const websiteSectionSchema = new mongoose.Schema({
             "keywords",
             "credentials",
             "reviews",
+            "rating_summary",
             "banner",
             "footer"
         ]
