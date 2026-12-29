@@ -261,29 +261,53 @@ if (section_type === "services") {
 // ======================================
 // 2. GET ALL SECTIONS - ADMIN
 // ======================================
-
 exports.getWebsiteSections = async (req, res) => {
-
     try {
-
         const practitioner_id = req.user.id;
+        const page = req.query.page || "home";
 
-        const sections = await WebsiteSection.find({
+        const allowedPages = ["home", "services", "reviews", "about", "contact"];
+
+        if (!allowedPages.includes(page)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid page"
+            });
+        }
+
+        // Get selected page sections, excluding common footer
+        const pageSections = await WebsiteSection.find({
             practitioner_id,
-            page
+            page,
+            section_type: { $ne: "footer" }
         }).sort({
             sort_order: 1,
             createdAt: 1
         });
 
+        // Get common footer saved under home page
+        const footer = await WebsiteSection.findOne({
+            practitioner_id,
+            page: "home",
+            section_type: "footer",
+            section_key: "footer"
+        });
+
+        // Combine page sections and footer
+        const sections = [...pageSections];
+
+        if (footer) {
+            sections.push(footer);
+        }
+
         return res.status(200).json({
             success: true,
             message: "Website sections fetched successfully",
+            page,
             data: sections
         });
 
     } catch (error) {
-
         return res.status(500).json({
             success: false,
             message: "Something went wrong",
@@ -291,8 +315,6 @@ exports.getWebsiteSections = async (req, res) => {
         });
     }
 };
-
-
 // ======================================
 // 3. GET SINGLE SECTION - ADMIN
 // ======================================
