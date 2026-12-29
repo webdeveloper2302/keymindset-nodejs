@@ -21,17 +21,17 @@ const websiteSectionSchema = new mongoose.Schema({
         type: String,
         required: true,
         enum: [
-            "hero_banner",
-            "services",
-            "gallery",
-            "about",
-            "content",
-            "quote",
-            "keywords",
-            "credentials",
-            "reviews",
-            "banner",
-            "footer"
+              "hero_banner",
+        "services",
+        "gallery",
+        "about",
+        "content",
+        "quote",
+        "keywords",
+        "credentials",
+        "reviews",
+        "banner",
+        "footer"
         ]
     },
 
