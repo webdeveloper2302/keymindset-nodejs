@@ -67,7 +67,8 @@ exports.saveWebsiteSection = async (req, res) => {
     "home",
     "services",
     "about",
-    "contact"
+    "contact",
+    "reviews"
 ];
 
 if (!allowedPages.includes(page)) {
