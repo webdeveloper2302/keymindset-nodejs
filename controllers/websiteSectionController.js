@@ -180,7 +180,7 @@ if (!section_key) {
 
             {
                 practitioner_id,
-                page: "home",
+                page,
                 section_type
             },
 
@@ -195,7 +195,7 @@ if (!section_key) {
 
                 $setOnInsert: {
                     practitioner_id,
-                    page: "home",
+                    page,
                     section_type,
                      section_key
                 }
@@ -267,7 +267,7 @@ exports.getWebsiteSections = async (req, res) => {
 
         const sections = await WebsiteSection.find({
             practitioner_id,
-            page: "home"
+            page
         }).sort({
             sort_order: 1,
             createdAt: 1
@@ -303,7 +303,7 @@ exports.getWebsiteSection = async (req, res) => {
 
         const section = await WebsiteSection.findOne({
             practitioner_id,
-            page: "home",
+            page,
             section_type
         });
 
@@ -406,7 +406,7 @@ exports.updateSectionOrder = async (req, res) => {
             updateOne: {
                 filter: {
                     practitioner_id,
-                    page: "home",
+                    page,
                     section_key: item.section_key
                 },
                 update: {
@@ -470,7 +470,7 @@ exports.getPublicWebsiteSections = async (req, res) => {
 
         const sections = await WebsiteSection.find({
             practitioner_id,
-            page: "home",
+            page,
             is_visible: true,
             status: "active"
         }).sort({
@@ -498,7 +498,7 @@ exports.getPublicWebsiteSections = async (req, res) => {
             message: "Public website sections fetched successfully",
             data: {
                 practitioner_id,
-                page: "home",
+                page,
                 sections
             }
         });
