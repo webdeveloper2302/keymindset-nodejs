@@ -14,7 +14,8 @@ const allowedSections = [
     "keywords",
     "credentials",
     "reviews",
-    "banner"
+    "banner",
+    "footer"
 ];
 
 // Helper: Parse settings
