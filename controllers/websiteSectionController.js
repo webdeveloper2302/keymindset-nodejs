@@ -347,7 +347,7 @@ exports.deleteWebsiteSection = async (req, res) => {
 
         const section = await WebsiteSection.findOneAndDelete({
             practitioner_id,
-            page: "home",
+            page,
             section_type
         });
 
@@ -449,14 +449,16 @@ exports.getPublicWebsiteSections = async (req, res) => {
     try {
 
         const { practitioner_url } = req.params;
-        const page = req.query.page || "home";
+      const page = req.query.page || "home";
 
-        if (page !== "home") {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid page"
-            });
-        }
+const allowedPages = ["home", "services", "reviews", "about", "contact"];
+
+if (!allowedPages.includes(page)) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid page"
+    });
+}
 
         const userDetails = await UserDetails.findOne({
             url: practitioner_url.trim().toLowerCase()
