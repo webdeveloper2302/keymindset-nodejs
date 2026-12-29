@@ -20,7 +20,8 @@ router.post(
     upload.fields([
         { name: "background_image", maxCount: 1 },
         { name: "section_image", maxCount: 1 },
-        { name: "gallery_images", maxCount: 20 }
+        { name: "gallery_images", maxCount: 20 },
+        { name: "footer_logo", maxCount: 1 }
     ]),
     saveWebsiteSection
 );

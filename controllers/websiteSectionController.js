@@ -161,6 +161,10 @@ if (!section_key) {
                         basePath + file.filename
                     );
             }
+            if (req.files?.footer_logo?.[0]) {
+            settings.footer_logo =
+            basePath + req.files.footer_logo[0].filename;
+            }
         }
 
         const section = await WebsiteSection.findOneAndUpdate(

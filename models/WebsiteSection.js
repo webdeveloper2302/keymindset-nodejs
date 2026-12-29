@@ -13,10 +13,10 @@ const websiteSectionSchema = new mongoose.Schema({
         required: true,
         default: "home"
     },
-section_key: {
+    section_key: {
     type: String,
     required: true
-},
+    },
     section_type: {
         type: String,
         required: true,
@@ -30,7 +30,8 @@ section_key: {
             "keywords",
             "credentials",
             "reviews",
-            "banner"
+            "banner",
+            "footer"
         ]
     },
 
