@@ -52,7 +52,7 @@ exports.saveWebsiteSection = async (req, res) => {
         const practitioner_id = req.user.id;
 
       let {
-    page = "home",
+    page,
     section_type,
     section_key,
     section_name,
@@ -62,12 +62,19 @@ exports.saveWebsiteSection = async (req, res) => {
     settings
 } = req.body;
 
-        if (page !== "home") {
-            return res.status(400).json({
-                success: false,
-                message: "Only home page is supported"
-            });
-        }
+       const allowedPages = [
+    "home",
+    "services",
+    "about",
+    "contact"
+];
+
+if (!allowedPages.includes(page)) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid page name"
+    });
+}
 if (!section_key) {
     return res.status(400).json({
         success: false,
