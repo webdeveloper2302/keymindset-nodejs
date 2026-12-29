@@ -22,6 +22,7 @@ const websiteSectionSchema = new mongoose.Schema({
         required: true,
         enum: [
             "hero_banner",
+            "review_list",
             "page_header",
             "services",
             "gallery",

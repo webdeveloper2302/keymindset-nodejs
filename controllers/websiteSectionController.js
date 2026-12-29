@@ -8,6 +8,7 @@ const allowedSections = [
     "hero_banner",
     "services",
     "gallery",
+    "review_list",
     "about",
     "content",
     "quote",
