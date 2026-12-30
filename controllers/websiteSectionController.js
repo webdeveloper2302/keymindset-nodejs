@@ -19,7 +19,8 @@ const allowedSections = [
     "banner",
     "footer",
     "page_header",
-    "contact_form"
+    "contact_form",
+    "location_hours"
 ];
 
 // Helper: Parse settings
