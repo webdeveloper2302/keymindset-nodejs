@@ -467,21 +467,22 @@ exports.updateSectionOrder = async (req, res) => {
 // ======================================
 
 exports.getPublicWebsiteSections = async (req, res) => {
-
     try {
-
         const { practitioner_url } = req.params;
-      const page = req.query.page || "home";
+        const page = req.query.page || "home";
 
-const allowedPages = ["home", "services", "reviews", "about", "contact"];
+        const allowedPages = [
+            "home", "services", "reviews", "about", "contact"
+        ];
 
-if (!allowedPages.includes(page)) {
-    return res.status(400).json({
-        success: false,
-        message: "Invalid page"
-    });
-}
+        if (!allowedPages.includes(page)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid page"
+            });
+        }
 
+        // Find practitioner
         const userDetails = await UserDetails.findOne({
             url: practitioner_url.trim().toLowerCase()
         });
@@ -495,9 +496,11 @@ if (!allowedPages.includes(page)) {
 
         const practitioner_id = userDetails.user_id;
 
-        const sections = await WebsiteSection.find({
+        // 1. Fetch requested page sections (exclude footer)
+        const pageSections = await WebsiteSection.find({
             practitioner_id,
             page,
+            section_type: { $ne: "footer" },
             is_visible: true,
             status: "active"
         }).sort({
@@ -505,8 +508,17 @@ if (!allowedPages.includes(page)) {
             createdAt: 1
         }).lean();
 
-        // Add selected service details
-        for (const section of sections) {
+        // 2. Fetch common footer from home page
+        const footer = await WebsiteSection.findOne({
+            practitioner_id,
+            page: "home",
+            section_type: "footer",
+            is_visible: true,
+            status: "active"
+        }).lean();
+
+        // 3. Fetch selected service details
+        for (const section of pageSections) {
 
             if (section.section_type === "services") {
 
@@ -515,9 +527,18 @@ if (!allowedPages.includes(page)) {
 
                 section.settings.services = await Service.find({
                     _id: { $in: serviceIds },
-                    practitioner_id
+                    practitioner_id,
+                    public_on_website: true,
+                    status: "active"
                 }).lean();
             }
+        }
+
+        // 4. Add common footer at the end
+        const sections = [...pageSections];
+
+        if (footer) {
+            sections.push(footer);
         }
 
         return res.status(200).json({
