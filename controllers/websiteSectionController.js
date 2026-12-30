@@ -18,7 +18,8 @@ const allowedSections = [
     "rating_summary",
     "banner",
     "footer",
-    "page_header"
+    "page_header",
+    "contact_form"
 ];
 
 // Helper: Parse settings

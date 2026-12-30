@@ -34,7 +34,8 @@ const websiteSectionSchema = new mongoose.Schema({
             "reviews",
             "rating_summary",
             "banner",
-            "footer"
+            "footer",
+            "contact_form"
         ]
     },
 
